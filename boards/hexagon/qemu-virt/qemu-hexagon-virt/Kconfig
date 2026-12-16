@@ -1,0 +1,14 @@
+############################################################################
+# boards/hexagon/qemu-virt/qemu-hexagon-virt/Kconfig
+#
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+#
+############################################################################
+#
+# For a description of the syntax of this configuration file,
+# see the file kconfig-language.txt in the NuttX tools repository.
+#
+
+if ARCH_BOARD_QEMU_HEXAGON_VIRT
+endif

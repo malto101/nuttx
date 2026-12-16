@@ -2940,6 +2940,15 @@ config ARCH_BOARD_SABRE_6QUAD
 		This options selects support for NuttX on the NXP/Freescale Sabre
 		board featuring the iMX 6Quad CPU.
 
+config ARCH_BOARD_QEMU_HEXAGON_VIRT
+	bool "QEMU Hexagon virt machine"
+	depends on ARCH_CHIP_HEXAGON_QEMU_VIRT
+	select ARCH_HAVE_POWEROFF
+	select ARCH_HAVE_RESET
+	---help---
+		This options selects support for NuttX on the QEMU Hexagon virt
+		machine, running as a guest of the H2 hypervisor.
+
 config ARCH_BOARD_QEMU_RH850_U2C
 	bool "QEMU rh850-u2c machine"
 	depends on ARCH_CHIP_R7F702600
@@ -4612,6 +4621,7 @@ config ARCH_BOARD
 	default "starpro64"                    if ARCH_BOARD_EIC7700X_STARPRO64
 	default "eic7700-evb"                  if ARCH_BOARD_EIC7700X_EVB
 	default "sabre-6quad"                  if ARCH_BOARD_SABRE_6QUAD
+	default "qemu-hexagon-virt"            if ARCH_BOARD_QEMU_HEXAGON_VIRT
 	default "qemu-rh850-u2c"               if ARCH_BOARD_QEMU_RH850_U2C
 	default "a2g-tc397-5v-tft"             if ARCH_BOARD_A2G_TC397_5V_TFT
 	default "a2g-tc375-lite"               if ARCH_BOARD_A2G_TC375_LITE
@@ -4868,6 +4878,9 @@ source "boards/arm/s32k3xx/mr-canhubk3/Kconfig"
 endif
 if ARCH_BOARD_SABRE_6QUAD
 source "boards/arm/imx6/sabre-6quad/Kconfig"
+endif
+if ARCH_BOARD_QEMU_HEXAGON_VIRT
+source "boards/hexagon/qemu-virt/qemu-hexagon-virt/Kconfig"
 endif
 if ARCH_BOARD_QEMU_RH850_U2C
 source "boards/rh850/u2c/qemu-rh850-u2c/Kconfig"
