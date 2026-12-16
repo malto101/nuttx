@@ -8,5 +8,6 @@
 
 include common/Make.defs
 
+CHIP_CSRCS += qemu_virt_irq.c
 CHIP_CSRCS += qemu_virt_lowsetup.c
 CHIP_CSRCS += qemu_virt_systemreset.c

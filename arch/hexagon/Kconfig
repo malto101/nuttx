@@ -19,6 +19,7 @@ choice
 
 config ARCH_CHIP_HEXAGON_QEMU_VIRT
 	bool "QEMU Hexagon virt machine"
+	select ARCH_HAVE_IRQTRIGGER
 	select UART_PL011
 	---help---
 		The QEMU Hexagon "virt" machine, with NuttX running as a guest of
