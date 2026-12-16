@@ -39,3 +39,8 @@ CMN_CSRCS += hexagon_stackframe.c
 CMN_CSRCS += hexagon_start.c
 CMN_CSRCS += hexagon_switchcontext.c
 CMN_CSRCS += hexagon_usestack.c
+
+ifeq ($(CONFIG_ENABLE_ALL_SIGNALS),y)
+CMN_CSRCS += hexagon_schedulesigaction.c
+CMN_CSRCS += hexagon_sigdeliver.c
+endif
