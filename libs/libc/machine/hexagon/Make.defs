@@ -1,0 +1,14 @@
+############################################################################
+# libs/libc/machine/hexagon/Make.defs
+#
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+#
+############################################################################
+
+ifeq ($(CONFIG_ARCH_SETJMP_H),y)
+ASRCS += arch_setjmp.S
+endif
+
+DEPPATH += --dep-path machine/hexagon
+VPATH += :machine/hexagon
