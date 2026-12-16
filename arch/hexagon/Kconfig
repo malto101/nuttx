@@ -1,0 +1,23 @@
+############################################################################
+# arch/hexagon/Kconfig
+#
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+#
+############################################################################
+#
+# For a description of the syntax of this configuration file,
+# see the file kconfig-language.txt in the NuttX tools repository.
+#
+
+if ARCH_HEXAGON
+comment "Hexagon Options"
+
+config HEXAGON_ARCHVERSION
+	string "Hexagon architecture version"
+	default "v68"
+	---help---
+		Hexagon ISA version passed to the compiler (-mv68 etc.).  It must
+		not be newer than the CPU emulated by QEMU and the H2 build.
+
+endif # ARCH_HEXAGON

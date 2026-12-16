@@ -107,6 +107,17 @@ config ARCH_RENESAS
 	---help---
 		Renesas architectures (SH and M16C).
 
+config ARCH_HEXAGON
+	bool "Qualcomm Hexagon"
+	select ARCH_HAVE_CUSTOMOPT
+	select ARCH_HAVE_SETJMP
+	select ARCH_HAVE_STACKCHECK
+	select ARCH_SETJMP_H
+	select ARCH_TOOLCHAIN_CLANG
+	---help---
+		Qualcomm Hexagon architecture, running as a guest of the Hexagon
+		Virtual Machine (H2 hypervisor).
+
 config ARCH_RH850
 	bool "Renesas RH850"
 	select ARCH_HAVE_INTERRUPTSTACK
@@ -259,6 +270,7 @@ config ARCH
 	default "arm64"   if ARCH_ARM64
 	default "avr"     if ARCH_AVR
 	default "hc"      if ARCH_HC
+	default "hexagon" if ARCH_HEXAGON
 	default "mips"    if ARCH_MIPS
 	default "misoc"   if ARCH_MISOC
 	default "renesas" if ARCH_RENESAS
@@ -285,6 +297,9 @@ source "arch/avr/Kconfig"
 endif
 if ARCH_HC
 source "arch/hc/Kconfig"
+endif
+if ARCH_HEXAGON
+source "arch/hexagon/Kconfig"
 endif
 if ARCH_MIPS
 source "arch/mips/Kconfig"
