@@ -1,0 +1,12 @@
+############################################################################
+# arch/hexagon/src/qemu-virt/Make.defs
+#
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+#
+############################################################################
+
+include common/Make.defs
+
+CHIP_CSRCS += qemu_virt_lowsetup.c
+CHIP_CSRCS += qemu_virt_systemreset.c

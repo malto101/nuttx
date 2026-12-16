@@ -13,6 +13,24 @@
 if ARCH_HEXAGON
 comment "Hexagon Options"
 
+choice
+	prompt "Hexagon chip selection"
+	default ARCH_CHIP_HEXAGON_QEMU_VIRT
+
+config ARCH_CHIP_HEXAGON_QEMU_VIRT
+	bool "QEMU Hexagon virt machine"
+	select UART_PL011
+	---help---
+		The QEMU Hexagon "virt" machine, with NuttX running as a guest of
+		the H2 hypervisor: a PL011 UART at 0x10000000 and the hypervisor
+		virtual timer.
+
+endchoice
+
+config ARCH_CHIP
+	string
+	default "qemu-virt"	if ARCH_CHIP_HEXAGON_QEMU_VIRT
+
 config HEXAGON_ARCHVERSION
 	string "Hexagon architecture version"
 	default "v68"
