@@ -19,7 +19,10 @@ choice
 
 config ARCH_CHIP_HEXAGON_QEMU_VIRT
 	bool "QEMU Hexagon virt machine"
+	select ALARM_ARCH
 	select ARCH_HAVE_IRQTRIGGER
+	select ONESHOT
+	select ONESHOT_COUNT
 	select UART_PL011
 	---help---
 		The QEMU Hexagon "virt" machine, with NuttX running as a guest of
